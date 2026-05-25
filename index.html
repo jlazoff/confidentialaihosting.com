@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confidential AI Hosting — Private Compute</title>
+    <meta name="description" content="Private compute for organizations that take data seriously. Air-gapped infrastructure, dedicated capacity, no shared tenants.">
+    <meta name="author" content="Digital Twin Pro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://confidentialaihosting.com/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:title" content="Confidential AI Hosting">
+    <meta property="og:description" content="Private compute for organizations that take data seriously.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://confidentialaihosting.com/">
+    <meta property="og:site_name" content="Confidential AI Hosting">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Confidential AI Hosting">
+    <meta name="twitter:description" content="Private compute for organizations that take data seriously.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0e1a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .container {
+            position: relative; z-index: 1;
+            max-width: 640px; padding: 3rem 2rem;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tagline {
+            font-size: 1.2rem; font-weight: 300;
+            color: #94a3b8; margin-bottom: 2.5rem;
+        }
+        .features {
+            font-size: 1rem; line-height: 2;
+            color: #cbd5e1; margin-bottom: 2.5rem;
+            letter-spacing: 0.02em;
+        }
+        .features span {
+            display: block; color: #e2e8f0; font-weight: 400;
+        }
+        .coming-soon {
+            font-size: 0.9rem; color: #64748b;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+        .cta a {
+            display: inline-block;
+            color: #f1f5f9; text-decoration: none;
+            font-size: 0.9rem; font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(13, 148, 136, 0.5);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: rgba(13, 148, 136, 0.08);
+        }
+        .cta a:hover {
+            background: rgba(13, 148, 136, 0.2);
+            border-color: rgba(13, 148, 136, 0.8);
+            box-shadow: 0 0 20px rgba(13, 148, 136, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="mesh"></canvas>
+    <div class="container">
+        <h1>Confidential AI Hosting</h1>
+        <p class="tagline">Private compute for organizations that take data seriously.</p>
+        <div class="features">
+            <span>Air-gapped infrastructure.</span>
+            <span>Dedicated capacity.</span>
+            <span>No shared tenants.</span>
+            <span>No public endpoints.</span>
+        </div>
+        <p class="coming-soon">Coming Soon</p>
+        <div class="cta">
+            <a href="https://digitaltwinpro.com">Learn more at digitaltwinpro.com</a>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('mesh');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+        function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * w; this.y = Math.random() * h;
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+                this.r = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > w) this.vx *= -1;
+                if (this.y < 0 || this.y > h) this.vy *= -1;
+            }
+        }
+        for (let i = 0; i < 60; i++) particles.push(new Particle());
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                ctx.beginPath();
+                ctx.arc(particles[i].x, particles[i].y, particles[i].r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(13, 148, 136, 0.3)';
+                ctx.fill();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(13, 148, 136, ${0.12 * (1 - dist / 140)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
